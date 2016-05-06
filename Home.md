@@ -1,1 +1,52 @@
-Welcome to the mojo-cnn wiki!
+### Done list:
+5/5/2016
+- added semi-stochastic pooling
+- fixed dropout layer (fraction was off by 10x)
+- started to add maxout concepts
+- added color rendering of first set of weights 
+- cleaned up threading code so that it automatically picks the number of threads to use
+- improved HTML log so that is highlights the best results and uses yellow to show when performance is getting worse
+- updated project headers and re-arranged a little bit
+- added look-up-table for tanh
+
+5/3/2016
+- project continued under [mojo-cnn](https://github.com/gnawice/mojo-cnn) under MIT license
+
+5/1/2016
+- Uploading latest version though there are some odd things going on. the training rate and speed are a little worse than the other day after cleaning up some code.  This version is not heavily tested. 
+- Tried AVX to speed convolution with no improvement over SSE
+- Added html training log feature. Here is an example from CIFAR-10:
+ ![](https://github.com/DozerTheCat/ucnn/wiki/images/log_example.jpg)
+ 
+4/28/2016 
+- Added dropout layer type
+- Fixed initialization bug in optimizers
+- Added some SSE3 speedups with unwrap trick for convolutions
+- With above updates, CIFAR-10 gives 62% accuracy in about 2 minutes, 70% in 8 minutes. MNIST gives 99% in 20 seconds. (No GPU but SSE3 and OpenMP)
+
+4/26/2016
+- Benchmarked tiny-cnn. μCNN was about 10x faster on CIFAR with smart training in my unofficial test.  For MNIST tiny-cnn claims 98.8% accuracy 13 minutes. μCNN gives 90% accuracy in 30 seconds, but the model configuration is not the same. Nevertheless, it supports ~10x speed difference.  
+- Cygwin compile working & makefile. 
+- Cross entropy loss added. Can specify loss function (cost) at start of epoch. 
+- Finish version 1 of smart auto training. 
+
+4/19/2016
+- Initial version uploaded to GitHub.
+
+### To do list:
+- revisit adding ArrayFire to perform unwrap and dot.. was too slow the way I was doing it before
+- add image deformation code back in
+- batch normalization
+- add opencv utilities back with example include network visualization
+- get softmax working
+- stochastic max pooling
+- finish fractional max pool (the correct way)
+- finish support for non-square elements
+- conv stride > 1
+- sliding window code with full image network processing
+- lecun-like multi-dimensional embedding
+- pairs training
+- triplet training
+- C wrapper
+- python wrapper
+
