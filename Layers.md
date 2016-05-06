@@ -30,4 +30,5 @@ Dropout is implemented as a layer type so you can place the dropout wherever you
 
 ### Missing Layers
 **Average Pooling**: To reduce code clutter, there is no average pooling. I'd sometimes use average before the FC layers, but you can just as easily skip that pooling and connect the FC directly to the last Conv layer. 
+
 **Abs Max Pooling**: This worked when I added it to tiny-cnn, but I could not get the idea to work in mojo-cnn.
