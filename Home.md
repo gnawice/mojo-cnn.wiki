@@ -1,4 +1,8 @@
 ### Done list:
+5/8/2016
+- uploaded training examples
+- added support for multiple input layers. you can separate architectures for different input channels or can add meta data with image data.
+
 5/5/2016
 - added semi-stochastic pooling
 - fixed dropout layer (fraction was off by 10x)
@@ -39,7 +43,6 @@
 - batch normalization
 - add opencv utilities back with example include network visualization
 - get softmax working
-- stochastic max pooling
 - finish fractional max pool (the correct way)
 - finish support for non-square elements
 - conv stride > 1
