@@ -13,8 +13,8 @@ This is supposed to be like a Stochastic Pooling layer, but allows non-integer s
 ### Maxout Map Pooling
 Maxout is considered a network architecture or a replacement for activation functions. One implementation of maxout can pool across output maps as well as spatially. There is experimental code in here that performs max pooling over maps.  This also brings the ideas of instead of summing contributions over each channel of a multi-dimensional convolution, perhaps a max implementation could be used. 
 
-### Concatenation Layer
-Since mojo will allow branching, the concatenation layer will concatenate output maps into a single set. It's not implemented yet because padding is not fully supported in the layers yet.
+### Concatenation (or Resize) Layer
+Since mojo will allow branching, the concatenation layer will concatenate output maps into a single set. It also can be used to pad or crop output maps. 
 
 ### Convolution Layer
 This is a traditional convolution layer. Only square kernels are supported for now with step/stride=1. Optimized and SSE implementations exist for 3x3 and 5x5 convolutions. This layer is a mess to get your head around since there are several nested loops and furthermore tricks like unwrapping 2d kernels to speed the dot product. GPU speedups were tried through OpenCV and ArrayFire but since everything else in the network was not on the GPU, the speed to go back and forth to the GPU made the hybrid GPU/CPU approach too slow. It will be revisited.
@@ -29,6 +29,6 @@ Needs to be at the beginning of the network to match your input dimensions.  Cur
 Dropout is implemented as a layer type so you can place the dropout wherever you want. The dropout layer randomly cuts out nodes during training. It does nothing (but wastes time) for forward passes. Like the literature says, this helps prevent over-fitting the training data and builds redundant connections in the network.
 
 ### Missing Layers
-**Average Pooling**: To reduce code clutter, there is no average pooling. I'd sometimes use average before the FC layers, but you can just as easily skip that pooling and connect the FC directly to the last Conv layer. 
+**Average Pooling**: To reduce code clutter, there is no average pooling. I'd sometimes use average before the FC layers, but you can just as easily skip that pooling and connect the FC directly to the last Conv layer. Since it is now becoming a thing to average over a map, it may need to be added.
 
 **Abs Max Pooling**: This worked when I added it to tiny-cnn, but I could not get the idea to work in mojo-cnn.
