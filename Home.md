@@ -1,4 +1,12 @@
 ### Done list:
+
+5/11/2016
+- updated cifar-10 model. Added 1x1 convolution layers to previous model. This is slower, but works a little better.
+- added a layer that will perform cropping, padding, and concatenation of output maps. This is called 'concatenation' or 'resize'.
+- some optimization of 1x1 convolutions and of dropout layer
+- considering moving activations into their own layer
+- softmax added but not tested yet
+
 5/8/2016
 - uploaded training examples
 - added support for multiple input layers. you can separate architectures for different input channels or can add meta data with image data.
@@ -42,7 +50,7 @@
 - add image deformation code back in
 - batch normalization
 - add opencv utilities back with example include network visualization
-- get softmax working
+- test softmax
 - finish fractional max pool (the correct way)
 - finish support for non-square elements
 - conv stride > 1
