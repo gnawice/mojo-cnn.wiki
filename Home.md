@@ -1,7 +1,7 @@
 ### Done list:
 
 5/15/2016
-- spend time trying to figure out why the last drop of code seemed to work worse. Rolled back and slowly merged things in. One difference was that the gradients of the output layer were 1/2 the size they were supposed to be. This bug seemed to speed training over the early epochs. 
+- Spent (too much) time trying to figure out why the last drop of code seemed to work worse. Rolled back and slowly merged things in. One difference was that the gradients of the output layer were 1/2 the size they were supposed to be. This bug seemed to speed training over the early epochs. 
 - added color maps for weight and state display
 
 5/11/2016
