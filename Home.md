@@ -1,4 +1,6 @@
 ### Done list:
+5/16/2016
+- fixed some issues with VC2010 compatibility
 
 5/15/2016
 - Spent (too much) time trying to figure out why the last drop of code seemed to work worse. Rolled back and slowly merged things in. One difference was that the gradients of the output layer were 1/2 the size they were supposed to be. This bug seemed to speed training over the early epochs. 
