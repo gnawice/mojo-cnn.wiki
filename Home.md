@@ -4,7 +4,12 @@
 
 5/15/2016
 - Spent (too much) time trying to figure out why the last drop of code seemed to work worse. Rolled back and slowly merged things in. One difference was that the gradients of the output layer were 1/2 the size they were supposed to be. This bug seemed to speed training over the early epochs. 
-- added color maps for weight and state display
+- added color maps for weight and state display: ```gray```, ```hot```, ```tensorglow```, and ```voodoo```
+
+  ![gray](https://github.com/gnawice/mojo-cnn/wiki/images/mnist_w0_gray.png)
+  ![hot](https://github.com/gnawice/mojo-cnn/wiki/images/mnist_w0_hot.png)
+  ![tensorglow](https://github.com/gnawice/mojo-cnn/wiki/images/mnist_w0_tensorglow.png)
+  ![voodoo](https://github.com/gnawice/mojo-cnn/wiki/images/mnist_w0_voodoo.png)
 
 5/11/2016
 - updated cifar-10 model. Added 1x1 convolution layers to previous model. This is slower, but works a little better.
