@@ -1,4 +1,8 @@
 ### Done list:
+5/18/2016
+- Tried to reproduce MNIST accuracy reported by the [DeepCNet paper](http://arxiv.org/pdf/1409.6070v1.pdf). Ended up with 99.63% and not 99.69%. Close, but I did DeepCNet(5,40) without padding the input and only 3 dropout layers instead of DeepCNet(5,60) with padded with 4 dropout layers and padding the input to 96x96. For the padding, I just used the 28x28 input and padded the output of layer 2 to 15x15 to 'catch up' with what would be there if I did it right. This prevents a ton of convolutions against useless padded data. Which got me thinking it may be nice to added a run length encoded convolution layer where you skip large empty spaces on sparse data.
+- The speed reported in the [DeepCNet paper](http://arxiv.org/pdf/1409.6070v1.pdf) for MNIST DeepCnet(5,10) configuration was 3,000 records/second on a GeForce GTX 680. Granted a pretty cheap card. The mojo-cnn implementation of DeepCnet(5,10) with the un-padded input was 10,000 records/second on Core i7-4810MQ.
+
 5/16/2016
 - fixed some issues with VC2010 compatibility
 
@@ -57,6 +61,9 @@
 - Initial version uploaded to GitHub.
 
 ### To do list:
+- reproduce resnet results
+- run length encoded layers
+- activation layers
 - revisit adding ArrayFire to perform unwrap and dot.. was too slow the way I was doing it before
 - add image deformation code back in
 - batch normalization
@@ -67,7 +74,7 @@
 - conv stride > 1
 - sliding window code with full image network processing
 - lecun-like multi-dimensional embedding
-- pairs training
+- pairs training - siamese network
 - triplet training
 - C wrapper
 - python wrapper
