@@ -1,8 +1,10 @@
 ### Done list:
 5/18/2016
-- Tried to reproduce MNIST accuracy reported by the [DeepCNet paper](http://arxiv.org/pdf/1409.6070v1.pdf). Ended up with 99.63% and not 99.69%. Close, but I did DeepCNet(5,40) without padding the input and only 3 dropout layers instead of DeepCNet(5,60) with padded with 4 dropout layers and padding the input to 96x96. For the padding, I just used the 28x28 input and padded the output of layer 2 to 15x15 to 'catch up' with what would be there if I did it right. This prevents a ton of convolutions against useless padded data. Which got me thinking it may be nice to added a run length encoded convolution layer where you skip large empty spaces on sparse data.
-- The speed reported in the [DeepCNet paper](http://arxiv.org/pdf/1409.6070v1.pdf) for MNIST DeepCnet(5,10) configuration was 3,000 records/second on a GeForce GTX 680. Granted a pretty cheap card. The mojo-cnn implementation of DeepCnet(5,10) with the un-padded input was 10,000 records/second on Core i7-4810MQ.
-
+- Tried to reproduce MNIST accuracy reported by the [DeepCNet paper](http://arxiv.org/pdf/1409.6070v1.pdf). Ended up with 99.63% and not 99.69%. Close, but I did DeepCNet(5,40) without padding the input and only 3 dropout layers instead of DeepCNet(5,60) with padded with 4 dropout layers and padding the input to 96x96. For the padding, I just used the 28x28 input and padded the output of layer 2 to 15x15 to 'catch up' with what would be there if I did it right. This prevents a ton of convolutions against useless padded data. Which got me thinking it may be nice to added a run length encoded convolution layer where you skip large empty spaces on sparse data. 
+- The speed reported in the [DeepCNet paper](http://arxiv.org/pdf/1409.6070v1.pdf) for MNIST DeepCNet(5,10) configuration was 3,000 records/second on a GeForce GTX 680. Granted a pretty cheap card. The mojo-cnn implementation of DeepCnet(5,10) with the un-padded input was 10,000 records/second on Core i7-4810MQ without special optimizations. I'm working in a DeepCnet layer which should be a bit faster. 
+- DeepCNin was also tested, but too slow for my liking. 
+- After this DeepCNet stuff is wrapped up, the top things on the list are: testing the max-out type of activations, train_target() functionality with multi-dimensional embedding, train_pair() with Siamese network type of training, testing resnet, and a first version of native sliding window code (without full image convolutions at first).
+ 
 5/16/2016
 - fixed some issues with VC2010 compatibility
 
