@@ -1,10 +1,13 @@
 ### Done list:
+5/27/2016
+- Haven't experimented with a ton of permutations, but I just ran a DeepCNet version of MNIST and got 0.25% error in 2 hours of training. I'm interested how that stacks up to other packages in terms of timing.  I can make this quite a bit faster I think, but it will make the code messier than it already is.  See the DeepCNet write up here: [A Shallow Dive into DeepCNet](https://github.com/gnawice/mojo-cnn/wiki/A-Shallow-Dive-into-DeepCNet)
+
 5/21/2016
 - Renamed my version of the maxout layer to mfm (see [A Lightened CNN for Deep Face Representation](http://arxiv.org/pdf/1511.02683.pdf)) since the idea was already out there. The mfm layer (max-feature-map) pools over 2 maps. It is a subset of what the maxout network does. I've not seen this 'activation' work better then other ideas yet, but when pooling it helps speed by reducing the number of feature maps.
 
 5/18/2016
 - Tried to reproduce MNIST accuracy reported by the [DeepCNet paper](http://arxiv.org/pdf/1409.6070v1.pdf). Ended up with 99.63% and not 99.69%. Close, but I did DeepCNet(5,40) with only 3 dropout layers and no padded input instead of DeepCNet(5,60) with 4 dropout layers and the input padding to 96x96. Instead of padding, I just used the 28x28 input and padded the output of layer 2 to 15x15 to 'catch up' with what would be there if I did it right. This prevents a ton of convolutions against useless padded data. Which got me thinking it may be nice to added a run length encoded convolution layer where you skip large empty spaces on sparse data. 
-- The speed reported in the [DeepCNet paper](http://arxiv.org/pdf/1409.6070v1.pdf) for MNIST DeepCNet(5,10) configuration was 3,000 records/second on a GeForce GTX 680. Granted a pretty cheap card. The mojo-cnn implementation of DeepCnet(5,10) with the un-padded input was 10,000 records/second on Core i7-4810MQ without special optimizations. I'm working in a DeepCnet layer which should be a bit faster. 
+- The speed reported in the [DeepCNet paper](http://arxiv.org/pdf/1409.6070v1.pdf) for MNIST DeepCNet(5,10) configuration was 3,000 records/second on a GeForce GTX 680. Granted a pretty cheap card. The mojo-cnn implementation of DeepCnet(5,10) with the un-padded input was 10,000 records/second on Core i7-4810MQ without special optimizations. I'm working on a DeepCnet layer which should be a bit faster. 
 - DeepCNin was also tested, but too slow for my liking. 
 - After this DeepCNet stuff is wrapped up, the top things on the list are: testing the max-out type of activations, train_target() functionality with multi-dimensional embedding, train_pair() with Siamese network type of training, testing resnet, and a first version of native sliding window code (without full image convolutions at first).
  
