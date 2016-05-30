@@ -1,4 +1,7 @@
 ### Done list:
+5/30/2016
+- DeepCNet with elu on CIFAR-10 giving 87.55% accuracy (no elastic distortions).
+
 5/27/2016
 - Haven't experimented with a ton of permutations, but I just ran a DeepCNet version of MNIST and got 0.25% error in 2 hours of training. I'm interested how that stacks up to other packages in terms of timing.  I can make this quite a bit faster I think, but it will make the code messier than it already is.  See the DeepCNet write up here: [A Shallow Dive into DeepCNet](https://github.com/gnawice/mojo-cnn/wiki/A-Shallow-Dive-into-DeepCNet)
 
@@ -69,17 +72,19 @@
 - Initial version uploaded to GitHub.
 
 ### To do list:
-- reproduce resnet results
-- run length encoded layers
-- activation layers
-- revisit adding ArrayFire to perform unwrap and dot.. was too slow the way I was doing it before
 - add image deformation code back in
-- batch normalization
+- experiement deepcnet, elu, scale+rot
+- drop connect
+- batch norm
+- reproduce resnet results
+- run length encoded layers - doesn't seem to work with dense layers
+- activation layers - don't seem to need right now. Can use resize layer.
+- revisit adding ArrayFire to perform unwrap and dot.. was too slow the way I was doing it before
 - add opencv utilities back with example include network visualization
-- test softmax
+- test softmax - seems to work..
 - finish fractional max pool (the correct way)
-- finish support for non-square elements
-- conv stride > 1
+- finish support for non-square elements (off the table. Do want to handle 1D convolutions though)
+- conv stride > 1 - in but broke fix it
 - sliding window code with full image network processing
 - lecun-like multi-dimensional embedding
 - pairs training - siamese network
