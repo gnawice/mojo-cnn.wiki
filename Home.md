@@ -1,4 +1,8 @@
 ### Done list:
+6/1/2016
+- Checked in updates for DeepCNet work and updated sample models
+- OpenCV data augmentation function included
+
 5/30/2016
 - DeepCNet with elu on CIFAR-10 giving 87.55% accuracy (no elastic distortions).
 
