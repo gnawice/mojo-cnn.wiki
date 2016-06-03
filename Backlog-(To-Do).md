@@ -1,0 +1,21 @@
+### Backlog (To Do)
+- check if mfm working correctly
+- move logging code into network class
+- experiement deepcnet, elu, scale+rot
+- drop connect
+- batch norm
+- reproduce resnet results
+- run length encoded layers - doesn't seem to work with dense layers
+- activation layers - don't seem to need right now. Can use resize layer.
+- revisit adding ArrayFire to perform unwrap and dot.. was too slow the way I was doing it before
+- add opencv utilities back with example include network visualization
+- test softmax - seems to work..
+- finish fractional max pool (the correct way)
+- finish support for non-square elements (off the table. Do want to handle 1D convolutions though)
+- conv stride > 1 - in but broke fix it
+- sliding window code with full image network processing
+- lecun-like multi-dimensional embedding
+- pairs training - siamese network
+- triplet training
+- C wrapper
+- python wrapper
