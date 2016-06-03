@@ -1,4 +1,8 @@
 - check if mfm working correctly
+- speedups with dropout or drop connect (skip some convolutions)
+- pad with 'mode' value
+- documentation / doxy
+- function to lock/remove/mod/clean layer
 - move logging code into network class
 - experiement deepcnet, elu, scale+rot
 - drop connect
