@@ -52,5 +52,5 @@ dropout 0.400000
 fully_connected 10 tanh
 ```
 
-I'll update this wiki as more is discovered about DeepCNets in mojo cnn.
+I'll update this wiki as more is discovered about DeepCNets in mojo cnn. The models discussed above are included as in the models directory of mojo cnn.
 
