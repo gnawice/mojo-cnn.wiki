@@ -1,3 +1,6 @@
+6/8/2016
+- Added median_edge padding which takes the median value around the border of a feature map. This would be good for sparse signals.  The normal edge padding could work better for dense signals.
+
 6/1/2016
 - Checked in updates for DeepCNet work and updated sample models
 - OpenCV data augmentation function included ```mojo::transform()```
