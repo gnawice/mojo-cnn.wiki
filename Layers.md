@@ -69,7 +69,6 @@ The problem with Max pooling is that if you pool by 2x2, then you  completely ig
 
 This is the same as fully connected layer with softmax activation. 
 
-
 ### Missing Layers
 **Average Pooling**: To reduce code clutter, there is no average pooling. I'd sometimes use average before the FC layers, but you can just as easily skip that pooling and connect the FC directly to the last Conv layer. Since it is now becoming a thing to average over a map, it may need to be added.
 
