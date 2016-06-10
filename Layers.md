@@ -3,8 +3,9 @@ This library approaches machine learning a little differently than others. Some 
 
 ### Concatenation (or Resize) Layer
 
-```network.push_back("name", "concatenate <feature map size>")```
-```network.push_back("name", "resize <feature map size>")```
+```network.push_back("name", "concatenate <feature map size> <pad_type>")```
+
+```network.push_back("name", "resize <feature map size> <pad_type>")```
 
 Since mojo will allow branching, the concatenation layer will concatenate output maps into a single set. It also can be used to pad or crop output maps since padding is not a property of the other layers.
 
