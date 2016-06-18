@@ -1,4 +1,5 @@
 6/17/2016
+- pushed in a some new code, but didn't update the sample apps. The main items are: built-in data augmentation, new median-edge padding, updated file io, can read in a txt file with network configuration
 - Flurry of activity over at tiny_cnn. Much of the work seems to address the things that motivated mojo cnn - lack of branching and slow speed (btw I noticed tiny_cn readme changed from saying it was 'fast' to 'reasonably fast').  With the heavy activity there and the growing complexity of the project I feel there is even more of a need for a clean simple implementation like mojo cnn. 
 - I've spent a little more time with MxNet. I'd have to say, even though it does not have a ton of features, it's my recommended CNN package if you need something to scale larger than mojo cnn can scale. It was easy to run out of the box on Windows. 
 
