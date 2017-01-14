@@ -1,4 +1,6 @@
 - check if mfm working correctly
+- center loss
+- separate activation from layer
 - speedups with dropout or drop connect (skip some convolutions)
 - documentation / doxy
 - function to lock/remove/mod/clean layer
