@@ -1,3 +1,11 @@
+3/7/2017
+- Code update, but project files, make files, and linux build needs to be tested
+- Converted and tested VGG16 model. Works niceley.
+- Spent a lot of time optimizing for AVX. Moved to a packed format for the unwrapped convolutions. This is much faster but makes the code harder to understand since the start of each channels/map is aligned for AVX
+- Examples updated to use data augmentation api and to show opencv use for display
+- CPU speed is much faster on my older computers but slow on newer computers.  VGG16 forward is around 1 second. Training to 99% MNIST in a minute and to 60% CIFAR in 2 minutes on relatively old computer. I believe the bottleneck could be getting data into cache since more cores per chip doesn't help after the first couple. 
+- CPU speed for forward seems a bit faster than native mxnet CPU speeds
+
 6/17/2016
 - pushed in a some new code, but didn't update the sample apps. The main items are: built-in data augmentation, new median-edge padding, updated file io, can read in a txt file with network configuration
 - Flurry of activity over at tiny_cnn. Much of the work seems to address the things that motivated mojo cnn - lack of branching and slow speed (btw I noticed tiny_cn readme changed from saying it was 'fast' to 'reasonably fast').  With the heavy activity there and the growing complexity of the project I feel there is even more of a need for a clean simple implementation like mojo cnn. 
