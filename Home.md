@@ -1,3 +1,7 @@
+6/3/2017
+- Fixed several small build issues and performed some smoke tests. Only tested on Win7 with visual C and GCC. GCC testing did not link to opencv. Speed was much better with VC compiles and cifar example was unstable with GCC build.
+- Change MNIST training example to use quick start model format.  Would like to do fully running example that requires only images and the model file.
+
 3/7/2017
 - Code update, but project files, make files, and linux build needs to be tested
 - Converted and tested VGG16 model. Works niceley.
