@@ -1,3 +1,6 @@
+6/29/2018
+- Added travis and appveyor CI and fixed a couple small issues to make sure linux builds were working.
+
 6/3/2017
 - Fixed several small build issues and performed some smoke tests. Only tested on Win7 with visual C and GCC. GCC testing did not link to opencv. Speed was much better with VC compiles and cifar example was unstable with GCC build.
 - Change MNIST training example to use quick start model format.  Would like to do fully running example that requires only images and the model file.
