@@ -26,7 +26,7 @@
 - DeepCNet with elu on CIFAR-10 giving 87.55% accuracy (no elastic distortions).
 
 5/27/2016
-- Haven't experimented with a ton of permutations, but I just ran a DeepCNet version of MNIST and got 0.25% error in 2 hours of training. I'm interested how that stacks up to other packages in terms of timing.  I can make this quite a bit faster I think, but it will make the code messier than it already is.  See the DeepCNet write up here: [A Shallow Dive into DeepCNet](https://github.com/gnawice/mojo-cnn/wiki/A-Shallow-Dive-into-DeepCNet)
+- Haven't experimented with a ton of permutations, but I just ran a DeepCNet version of MNIST and got 0.25% error in 2 hours of training. I'm interested how that stacks up to other packages in terms of timing.  I can make this quite a bit faster I think, but it will make the code messier than it already is.  See the DeepCNet write up here: [A Shallow Dive into DeepCNet witn Mojo-CNN](https://github.com/gnawice/mojo-cnn/wiki/A-Shallow-Dive-into-DeepCNet-with-Mojo-CNN)
 
 5/21/2016
 - Renamed my version of the maxout layer to mfm (see [A Lightened CNN for Deep Face Representation](http://arxiv.org/pdf/1511.02683.pdf)) since the idea was already out there. The mfm layer (max-feature-map) pools over 2 maps. It is a subset of what the maxout network does. I've not seen this 'activation' work better then other ideas yet, but when pooling it helps speed by reducing the number of feature maps.
