@@ -1,3 +1,9 @@
+7/7/2018
+- Added group_convolution layer. Slightly optimized for depth-wise convolutions (that is when the number of groups = input channels = output channels) (inspired by ShuffleNet). 
+- Added shuffle layer (inspired by ShuffleNet). 
+- Discovered bug in stride!=1 optimizations of convolution layer. 
+- Recommend reading this nice explaination of grouped convolutions and shuffle: [Why MobileNet and Its Variants (e.g. ShuffleNet) Are Fast](https://medium.com/@yu4u/why-mobilenet-and-its-variants-e-g-shufflenet-are-fast-1c7048b9618d)
+
 6/29/2018
 - Added travis and appveyor CI and fixed a couple small issues to make sure linux builds were working.
 
