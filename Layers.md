@@ -40,6 +40,12 @@ This is supposed to be like a Stochastic Pooling layer, but allows non-integer s
 
 This is just the traditional fully connected layer you use at the end of your network or in constructing a MLP. 
 
+### Grouped Convolution Layer
+
+```network.push_back("name", "group_convolution <kernel size> <out channels> <stride/step size> <groups> <activation>")```
+
+Like the convolution layer but adds parameter <groups> to specify the number of groups. Typically this is small (<10) or equal to the number of input and output groups, in which case it is a depth-wise convolution. If groups=1, this is the same as the normal convolution layer. 
+
 ### Input
 
 ```network.push_back("name", "input <width> <height> <channels>")```
@@ -63,6 +69,12 @@ Nothing special here. Pretty standard implementation with unrolled loops for 2x,
 ```network.push_back("name", "semi_stochastic_pool <size> <stride>")```
 
 The problem with Max pooling is that if you pool by 2x2, then you  completely ignore 3 of the 4 signals, even if the other signals are of fairly high amplitude. Stochastic pooling addresses this by picking the signal based on probability determined by signal strength. If all signals are similar in a 2x2 pool, it is essentially a random sample. The Semi-Stochastic pooling is a short-cut implementation of stochastic pooling where the same concept is used, but only the top 2 signals are considered out of the pool. 
+
+### Shuffle Layer
+
+```network.push_back("name", "shuffle <groups>")```
+
+Shuffles channels (ShuffleNet).  For instance if you have 9 channels and are using 3 grouped convolutions we can represent the channel indices as: [0 1 2][3 4 5][6 7 8].  After shuffle with groups=3 the index of the channels will be: [1 4 8][3 7 2][6 1 5].
 
 ### Softmax
 
